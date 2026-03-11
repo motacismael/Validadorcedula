@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validador de Cédula (Módulo 10)</title>
+    <style>
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .contenedor {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #333;
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+
+        .grupo-input {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box; 
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        
+        .mensaje {
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: none; 
+        }
+
+        .correcta {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block; 
+        }
+
+        .incorrecta {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block; 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor">
+        <h2>Validar Cédula</h2>
+        
+        <div class="grupo-input">
+            <label for="cedulaInput">Número de Cédula:</label>
+            <input type="text" id="cedulaInput" placeholder="Ej: 001-0000000-0" autocomplete="off">
+        </div>
+        
+        <button id="btnValidar">Verificar</button>
+        
+        <div id="resultado" class="mensaje"></div>
+    </div>
+
+    <script>
+        // 1. La función principal del algoritmo Módulo 10
+        function validarCedulaModulo10(cedula) {
+            let cedulaLimpia = cedula.replace(/\D/g, '');
+
+            if (cedulaLimpia.length !== 11) {
+                return "LA CÉDULA ES INCORRECTA";
+            }
+
+            let suma = 0;
+            const multiplicadores = [1, 2, 1, 2, 1, 2, 1, 2, 1, 2];
+
+            for (let i = 0; i < 10; i++) {
+                let digito = parseInt(cedulaLimpia.charAt(i), 10);
+                let multiplicacion = digito * multiplicadores[i];
+
+                if (multiplicacion >= 10) {
+                    multiplicacion -= 9;
+                }
+                suma += multiplicacion;
+            }
+
+            let digitoEsperado = (10 - (suma % 10)) % 10;
+            let digitoReal = parseInt(cedulaLimpia.charAt(10), 10);
+
+            if (digitoEsperado === digitoReal) {
+                return "LA CÉDULA ES CORRECTA";
+            } else {
+                return "LA CÉDULA ES INCORRECTA";
+            }
+        }
+
+        
+        document.getElementById('btnValidar').addEventListener('click', function() {
+            
+            const inputVal = document.getElementById('cedulaInput').value;
+            const resultadoDiv = document.getElementById('resultado');
+            
+            
+            resultadoDiv.className = 'mensaje'; 
+            
+            
+            if (inputVal.trim() === "") {
+                resultadoDiv.textContent = "Por favor, ingresa un número.";
+                resultadoDiv.classList.add('incorrecta');
+                return;
+            }
+
+           
+            const resultadoText = validarCedulaModulo10(inputVal);
+            
+            
+            resultadoDiv.textContent = resultadoText;
+
+            
+            if (resultadoText === "LA CÉDULA ES CORRECTA") {
+                resultadoDiv.classList.add('correcta'); 
+            } else {
+                resultadoDiv.classList.add('incorrecta'); 
+            }
+        });
+    </script>
+</body>
+</html>
